@@ -666,6 +666,13 @@
       <label class="field"><span>Detected resolution</span><span id="tableRes" style="font-family:var(--mono);font-size:11px;color:var(--text)">—</span></label>
       <label class="field"><span>Coverage</span><span id="tableInfo" style="font-family:var(--mono);font-size:11px;color:var(--text)">not open</span></label>
       <button id="btnTestGrid" class="wide" style="margin-top:4px">Display grid on Table</button>
+      <div style="margin-top:8px">
+        <label for="gridIntensity" style="display:flex;justify-content:space-between;font-size:12px">
+          <span>Grid Intensity</span>
+          <span id="gridIntensityValue">50%</span>
+        </label>
+        <input type="range" id="gridIntensity" min="0" max="100" value="50" step="1" style="width:100%">
+      </div>
     </section>
     <section>
       <p class="eyebrow fold">Map scale</p>

@@ -2843,7 +2843,8 @@ function drawGrid(c,view,dpr,W,H,bright){
     for(let x=ox%g;x<=s.w;x+=g){ c.moveTo(x,0); c.lineTo(x,s.h); }
     for(let y=oy%g;y<=s.h;y+=g){ c.moveTo(0,y); c.lineTo(s.w,y); }
   }
-  c.strokeStyle = bright ? 'rgba('+PAL.measureRgb+',.45)' : 'rgba('+PAL.textRgb+',.20)';
+  const intensity = Number($('gridIntensity').value) / 100;
+  c.strokeStyle = bright ? 'rgba('+PAL.measureRgb+','+(0.45 * intensity)+')' : 'rgba('+PAL.textRgb+',.20)';
   c.lineWidth = (bright?0.7:1)/view.k;
   c.stroke();
   c.setTransform(dpr,0,0,dpr,0,0);
@@ -6259,6 +6260,7 @@ $('dispHeight').oninput = tableSizeChanged;
   
 $('dpiIn').oninput=e=>{ T.dpi=Math.max(20,parseFloat(e.target.value)||96); tocarEstado(); updateTableInfo(); };
 $('btnTestGrid').onclick=()=>{ T.test=!T.test; $('btnTestGrid').classList.toggle('on',T.test); draw(); };
+$('gridIntensity').oninput=e=>{ $('gridIntensityValue').textContent = e.target.value + '%'; draw(); };
 $('btnFrame').onclick=()=>{ S.tool==='frame'?setTool('pan'):setTool('frame'); };
 $('btnCenterTable').onclick=()=>{ const s=sc(); if(!s||s.type!=='map') return;
   s.center=s2w({x:innerWidth/2,y:innerHeight/2}); tocarEscena(); draw(); };

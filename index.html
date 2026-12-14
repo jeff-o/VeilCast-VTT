@@ -2844,8 +2844,8 @@ function drawGrid(c,view,dpr,W,H,bright){
     for(let y=oy%g;y<=s.h;y+=g){ c.moveTo(0,y); c.lineTo(s.w,y); }
   }
   const intensity = Number($('gridIntensity').value) / 100;
-  c.strokeStyle = bright ? 'rgba('+PAL.measureRgb+','+(0.45 * intensity)+')' : 'rgba('+PAL.textRgb+',.20)';
-  c.lineWidth = (bright?0.7:1)/view.k;
+  c.strokeStyle = bright ? 'rgba('+PAL.measureRgb+','+(1.0 * intensity)+')' : 'rgba('+PAL.textRgb+',.20)';
+  c.lineWidth = (bright?1.0:1)/view.k;
   c.stroke();
   c.setTransform(dpr,0,0,dpr,0,0);
 }

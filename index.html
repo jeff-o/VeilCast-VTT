@@ -1284,7 +1284,7 @@ const S = {
   ui:1,
   autoScaleMaps:true,
   ini:{list:[], turnId:null, selId:null, mode:'dmg', entry:null, undo:[],
-       show:true, corner:'tr', scale:1, hpMode:'pj'},
+       show:true, corner:'tr', scale:1, playerScale:1, hpMode:'pj'},
   pointers:new Map(), pinch:null, spaceDown:false, selDown:false, panning:null, drawing:null,
   cursor:null, cursorWorld:null, pings:[], showFrame:true, lasso:null,
   draft:null, history:[]
@@ -2778,7 +2778,7 @@ function renderScene(c, view, W, H, dpr, o){
   c.clearRect(0,0,W,H);
   c.fillStyle=PAL.inkDeep; c.fillRect(0,0,W,H);
   const s=sc();
-  if(!s || !s.ready){ if(o.initiative) drawInitiative(c,W,H,dpr); return; }
+  if(!s || !s.ready){ if(o.initiative) drawInitiative(c,W,H,dpr,!!o.hideHelpers); return; }
 
   c.save();
   c.setTransform(dpr*view.k,0,0,dpr*view.k, dpr*view.x, dpr*view.y);
@@ -2835,7 +2835,7 @@ function renderScene(c, view, W, H, dpr, o){
   }
   if(o.pointer) drawPointer(c,view,dpr);
   drawPings(c,view,dpr);
-  if(o.initiative) drawInitiative(c,W,H,dpr);
+  if(o.initiative) drawInitiative(c,W,H,dpr,!!o.hideHelpers);
 }
 
 /* The DM Grid */
@@ -3096,11 +3096,12 @@ function drawTableFrame(c,view,dpr){
 }
 function hpColor(f){ return f>0.5 ? PAL.frame : f>0.25 ? PAL.fog : PAL.danger; }
 
-function drawInitiative(c,W,H,dpr){
+function drawInitiative(c,W,H,dpr,isPlayer=false){
   const I=S.ini;
   if(!I.show || !I.list.length) return;
   c.setTransform(dpr,0,0,dpr,0,0);
-  let u = Math.max(15, Math.min(34, H/26)) * I.scale;
+  const scale = isPlayer ? (I.playerScale ?? 1) : I.scale;
+  let u = Math.max(15, Math.min(34, H/26)) * scale;
   const rows=I.list.length;
   /* Con muchos combatientes la tarjeta se salía por abajo de la pantalla de la mesa y el
      final del orden simplemente no se veía. Se encoge lo justo para caber. */
@@ -4704,7 +4705,7 @@ function drawTable(){
     const w=ov.w*k, h=ov.h*k;
     c.imageSmoothingQuality='high';
     c.drawImage(ov.img, (T.W-w)/2, (T.H-h)/2, w, h);
-    if(S.ini.show) drawInitiative(c,T.W,T.H,dpr);
+    if(S.ini.show) drawInitiative(c,T.W,T.H,dpr,true);
   } else {
     try{
       renderScene(c, tableView(), T.W, T.H, dpr, {
@@ -6256,6 +6257,12 @@ $('btnClearIni').onclick=async ()=>{
 $('iniShow').onchange=e=>{ S.ini.show=e.target.checked; draw(); };
 $('iniCorner').onchange=e=>{ S.ini.corner=e.target.value; draw(); };
 $('iniSize').oninput=e=>{ S.ini.scale=e.target.value/100; $('iniSizeLbl').textContent=e.target.value+'%'; draw(); };
+$('iniPlayerSize').oninput=e=>{
+  S.ini.playerScale=e.target.value/100;
+  $('iniPlayerSizeLbl').textContent=e.target.value+'%';
+  tocarEstado();
+  draw();
+};
 $('iniHp').onchange=e=>{ S.ini.hpMode=e.target.value; draw(); };
 $('btnTable').onclick=()=>{ tableOpen()?closeTable():openTable(); };
 

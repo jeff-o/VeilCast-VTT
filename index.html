@@ -617,21 +617,27 @@
       <button id="btnDescanso" class="wide" style="margin-top:6px">Long rest</button>
       <button id="btnDeshacerDescanso" class="wide ghost" style="margin-top:6px;display:none">Undo long rest</button>
     </section>
+    
     <section>
       <p class="eyebrow fold">Initiative order</p>
       <div id="inilist"></div>
       <p class="hint" id="iniHint">No combatants yet. Add the characters and the enemies so the order shows up on the table.</p>
+      
       <button id="btnAddIni" class="wide" style="margin-top:9px">Add combatant</button>
       <div class="grid2" style="margin-top:6px">
         <button id="btnNextTurn">Next turn <kbd>T</kbd></button>
         <button id="btnMulti">Apply to several</button>
       </div>
+      
       <div class="grid2" style="margin-top:6px">
         <button id="btnUndoDmg" class="ghost">Undo application</button>
-        <button id="btnClearIni" class="ghost">Clear</button>
+        <button id="btnResetIni" class="ghost">Initiative Reset</button>
       </div>
+      <button id="btnClearIni" class="wide ghost" style="margin-top:6px">Clear</button>
+      
       <p class="hint">Tap a row to open its damage panel. With it open: number = damage, <kbd>+</kbd>n = healing, <kbd>t</kbd>n = temp HP, <kbd>Enter</kbd> applies.</p>
     </section>
+    
     <section>
       <p class="eyebrow fold">Table display</p>
       <label class="field"><span>Show initiative</span><input id="iniShow" type="checkbox" checked></label>
@@ -6251,7 +6257,18 @@ document.querySelectorAll('#campMenuPanel button').forEach(b=>{
     else if(op==='borrar'){ borrarCampana(); }
   };
 });
+  
 $('btnNextTurn').onclick=nextTurn;
+
+/* Resets the Round counter to 1 */
+$('btnResetIni').onclick=()=>{
+  S.ini.round=1;
+  S.ini.turnId=S.ini.list.length ? S.ini.list[0].id : null;
+  renderIniList();
+  draw();
+  toast('Initiative reset to Round 1.');
+};
+
 /* Era la única acción destructiva de la aplicación sin confirmación ni historial, y
    está pegada a «Undo application» con el mismo aspecto: un clic de más en mitad del
    combate se llevaba el orden entero. */
@@ -6263,7 +6280,7 @@ $('btnClearIni').onclick=async ()=>{
       +'Campaign players keep the hit points they have now. This can be undone.',
       'Clear', true)) return;
   pushIniUndo();
-  S.ini.list=[]; S.ini.turnId=null; S.ini.selId=null;
+  S.ini.list=[]; S.ini.turnId=null; S.ini.selId=null; S.ini.round=1;
   renderIniList(); draw();
   toast('Initiative cleared. Ctrl+Z to bring it back.');
 };

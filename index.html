@@ -6263,6 +6263,7 @@ $('btnNextTurn').onclick=nextTurn;
 
 /* Resets the Round counter to 1 */
 $('btnResetIni').onclick=()=>{
+  pushIniUndo();
   S.ini.round=1;
   S.ini.turnId=S.ini.list.length ? S.ini.list[0].id : null;
   renderIniList();

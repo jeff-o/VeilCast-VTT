@@ -3709,7 +3709,7 @@ let rehaciendo=false;
 
 function push(kind){
   if(kind==='ini'){
-    S.history.push({kind:'ini', scene:'*',
+    S.history.push({kind:'ini', scene:'*', round:S.ini.round, turnId:S.ini.turnId,
       arr:S.ini.list.map(m=>({...m, cond:[...(m.cond||[])], saves:[...(m.saves||[0,0,0,0,0,0])]}))});
     while(S.history.length>24) S.history.shift();
     return;
@@ -3779,7 +3779,7 @@ function undo(){
   }
   if(!e) return;
   if(e.kind==='ini'){
-    S.ini.list=e.arr; sincronizarTodos(); renderIniList(); draw();
+    S.ini.list=e.arr; S.ini.round=e.round ?? 1; S.ini.turnId=e.turnId ?? null; sincronizarTodos(); renderIniList(); draw();
     toast('Combat change undone.'); return;
   }
   if(!s) return;

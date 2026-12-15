@@ -572,7 +572,7 @@
   <!-- ============ EFECTOS ============ -->
   <div class="tabpane" id="tab-fx">
     <section>
-      <p class="eyebrow fold">Animation catalog</p>
+      <p class="eyebrow fold">Animation Catalog</p>
       <input id="catBuscar" type="text" placeholder="Search: darkness, wall, web…" style="width:100%">
       <select id="catNivel" class="wide" style="margin-top:6px">
         <option value="">All levels</option>
@@ -588,7 +588,7 @@
         <option value="Level 7">Level 7</option>
         <option value="Generic">Generic</option>
       </select>
-      <label class="field"><span>Play animations</span><input id="animOn" type="checkbox" checked></label>
+      <label class="field"><span>Play Animations</span><input id="animOn" type="checkbox" checked></label>
       <p class="hint" id="catCuenta" style="margin:8px 0 0">—</p>
       <div id="catgrid"></div>
       <p class="hint" id="catHint">Loading catalog…</p>
@@ -596,7 +596,7 @@
       <p class="hint">Only what you use gets downloaded, and it stays saved for future sessions. Right-click an effect to mark it as a favorite.</p>
     </section>
     <section>
-      <p class="eyebrow fold">Active effects</p>
+      <p class="eyebrow fold">Active Effects</p>
       <div id="fxlist"></div>
       <p class="hint" id="fxHint">No effects on the map. Pick the effects tool in the right-hand rail.</p>
       <button id="btnClearFx" class="wide ghost" style="margin-top:8px">Clear effects</button>
@@ -607,31 +607,31 @@
   <!-- ============ COMBATE ============ -->
   <div class="tabpane" id="tab-combat">
     <section>
-      <p class="eyebrow fold">Campaign players</p>
+      <p class="eyebrow fold">Campaign Players</p>
       <div id="juglist"></div>
       <p class="hint" id="jugHint">No characters yet. Their hit points live here: whatever happens in combat updates them directly.</p>
       <div class="grid2" style="margin-top:8px">
-        <button id="btnAddJug">Add player</button>
-        <button id="btnTodosCombate">All to combat</button>
+        <button id="btnAddJug">Add Player</button>
+        <button id="btnTodosCombate">All to Combat</button>
       </div>
-      <button id="btnDescanso" class="wide" style="margin-top:6px">Long rest</button>
-      <button id="btnDeshacerDescanso" class="wide ghost" style="margin-top:6px;display:none">Undo long rest</button>
+      <button id="btnDescanso" class="wide" style="margin-top:6px">Long Rest</button>
+      <button id="btnDeshacerDescanso" class="wide ghost" style="margin-top:6px;display:none">Undo Long Rest</button>
     </section>
     
     <section>
-      <p class="eyebrow fold">Initiative order</p>
+      <p class="eyebrow fold">Initiative Order</p>
       <div id="inilist"></div>
       <p class="hint" id="iniHint">No combatants yet. Add the characters and the enemies so the order shows up on the table.</p>
       
-      <button id="btnAddIni" class="wide" style="margin-top:9px">Add combatant</button>
+      <button id="btnAddIni" class="wide" style="margin-top:9px">Add Combatant</button>
       <div class="grid2" style="margin-top:6px">
-        <button id="btnNextTurn">Next turn <kbd>T</kbd></button>
-        <button id="btnMulti">Apply to several</button>
+        <button id="btnNextTurn">Next Turn <kbd>T</kbd></button>
+        <button id="btnMulti">Apply to Several</button>
       </div>
       
       <div class="grid2" style="margin-top:6px">
-        <button id="btnUndoDmg" class="ghost">Undo application</button>
-        <button id="btnResetIni" class="ghost">Initiative Reset</button>
+        <button id="btnUndoDmg" class="ghost">Undo Application</button>
+        <button id="btnResetIni" class="ghost">Reset Round</button>
       </div>
       <button id="btnClearIni" class="wide ghost" style="margin-top:6px">Clear</button>
       
@@ -640,7 +640,7 @@
     
     <section>
       <p class="eyebrow fold">Table display</p>
-      <label class="field"><span>Show initiative</span><input id="iniShow" type="checkbox" checked></label>
+      <label class="field"><span>Show Initiative</span><input id="iniShow" type="checkbox" checked></label>
       <label class="field" style="display:block"><span>Corner</span>
         <select id="iniCorner" class="wide">
           <option value="tr" selected>Top right</option>
@@ -6266,7 +6266,7 @@ $('btnResetIni').onclick=()=>{
   S.ini.turnId=S.ini.list.length ? S.ini.list[0].id : null;
   renderIniList();
   draw();
-  toast('Initiative reset to Round 1.');
+  toast('Combat reset to Round 1.');
 };
 
 /* Era la única acción destructiva de la aplicación sin confirmación ni historial, y

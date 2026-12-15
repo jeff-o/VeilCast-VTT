@@ -3712,6 +3712,7 @@ function push(kind){
     S.history.push({kind:'ini', scene:'*', round:S.ini.round, turnId:S.ini.turnId,
       arr:S.ini.list.map(m=>({...m, cond:[...(m.cond||[])], saves:[...(m.saves||[0,0,0,0,0,0])]}))});
     while(S.history.length>24) S.history.shift();
+    syncHistoria();
     return;
   }
   const s=sc(); if(!s || s.type!=='map') return;

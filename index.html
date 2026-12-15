@@ -1283,7 +1283,7 @@ const S = {
   tema:'ember',
   ui:1,
   autoScaleMaps:true,
-  ini:{list:[], turnId:null, selId:null, mode:'dmg', entry:null, undo:[],
+  ini:{list:[], turnId:null, selId:null, mode:'dmg', entry:null, undo:[], round:1,
        show:true, corner:'tr', scale:1, playerScale:1, hpMode:'pj'},
   pointers:new Map(), pinch:null, spaceDown:false, selDown:false, panning:null, drawing:null,
   cursor:null, cursorWorld:null, pings:[], showFrame:true, lasso:null,
@@ -3118,9 +3118,17 @@ function drawInitiative(c,W,H,dpr,isPlayer=false){
   c.save();
   c.fillStyle='rgba('+PAL.inkRgb+',.86)'; c.strokeStyle='rgba('+PAL.lineRgb+',1)'; c.lineWidth=1;
   roundRect(c,x,y,w,h,u*0.35); c.fill(); c.stroke();
+
   c.font='600 '+(u*0.55)+'px ui-monospace, Menlo, monospace';
   c.fillStyle=PAL.muted;
+  c.textAlign='left';
   c.fillText('INITIATIVE', x+pad, y+pad+u*0.7);
+
+  // Display the current round on the right side of the header
+  c.textAlign='right';
+  c.fillStyle=PAL.measure;
+  c.fillText('Round: '+(I.round ?? 1), x+w-pad, y+pad+u*0.7);
+  c.textAlign='left';
 
   I.list.forEach((m,i)=>{
     const ry = y+pad+u*1.5+i*u*1.25;
@@ -4495,8 +4503,13 @@ $('btnUndoDmg').onclick=undoIni;
 function nextTurn(){
   if(!S.ini.list.length) return;
   const n=turnIdx()+1;
-  /* Al pasar del último se vuelve al primero. */
-  if(n>=S.ini.list.length) S.ini.turnId=S.ini.list[0].id;
+
+  // When initiative wraps back to the first combatant,
+  // increment the round counter.
+  if(n>=S.ini.list.length){
+    S.ini.turnId=S.ini.list[0].id;
+    S.ini.round++;
+  }
   else S.ini.turnId=S.ini.list[n].id;
   renderIniList(); draw();
 }

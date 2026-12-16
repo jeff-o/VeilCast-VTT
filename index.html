@@ -4638,10 +4638,17 @@ function openSeparateIni(){
           color: #E0A33C;
           overflow-wrap: anywhere;
         }
+
+        #initiativeCanvas {
+          display: block;
+          width: 100%;
+          height: calc(100vh - 90px);
+        }
       </style>
     </head>
     <body>
       <div id="campaignName"></div>
+      <canvas id="initiativeCanvas"></canvas>
       
         <script>
           document.addEventListener('dblclick', async () => {

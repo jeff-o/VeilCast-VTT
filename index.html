@@ -3103,7 +3103,7 @@ function drawTableFrame(c,view,dpr){
 }
 function hpColor(f){ return f>0.5 ? PAL.frame : f>0.25 ? PAL.fog : PAL.danger; }
 
-function drawInitiative(c,W,H,dpr,isPlayer=false){
+function drawInitiative(c,W,H,dpr,isPlayer=false,isSeparate=false){
   const I=S.ini;
   if(!I.show || !I.list.length) return;
   c.setTransform(dpr,0,0,dpr,0,0);
@@ -3116,10 +3116,10 @@ function drawInitiative(c,W,H,dpr,isPlayer=false){
   const tope = H - 24;
   if(alto(u) > tope) u = Math.max(9, u * tope/alto(u));
   const pad = u*0.5;
-  const w = u*10.5;
+  const w = isSeparate ? Math.min(W - pad*2, u*16) : u*10.5;
   const h = alto(u);
-  const x = I.corner.includes('l') ? pad : W-w-pad;
-  const y = I.corner.startsWith('t') ? pad : H-h-pad;
+  const x = isSeparate ? (W-w)/2 : (I.corner.includes('l') ? pad : W-w-pad);
+  const y = isSeparate ? pad : (I.corner.startsWith('t') ? pad : H-h-pad);
   const ti = turnIdx();
 
   c.save();
@@ -4618,7 +4618,7 @@ function drawSeparateIni(){
 
   c.clearRect(0, 0, canvas.width, canvas.height);
 
-  drawInitiative(c, W, H, dpr, true);
+  drawInitiative(c, W, H, dpr, true, true);
 }
 
 function separateIniOpen(){
@@ -4635,7 +4635,7 @@ function updateSeparateIniButton(){
     ? 'Close Separate Initiative Window'
     : 'Open Separate Initiative Window';
 
-  btn.classList.toggle('primary', open);
+  btn.classList.toggle('on', open);
 }
 
 function closeSeparateIni(){

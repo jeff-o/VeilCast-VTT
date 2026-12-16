@@ -4597,6 +4597,29 @@ function translateShape(s,dx,dy){
 /* ============ Separate initiative window ============ */
 const IW = { win:null };
 
+function drawSeparateIni(){
+  if(!separateIniOpen()) return;
+
+  const w = IW.win;
+  const canvas = w.document.getElementById('initiativeCanvas');
+  if(!canvas) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const dpr = w.devicePixelRatio || 1;
+
+  const W = rect.width;
+  const H = rect.height;
+
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+
+  const c = canvas.getContext('2d');
+
+  c.clearRect(0, 0, canvas.width, canvas.height);
+
+  drawInitiative(c, W, H, dpr, true);
+}
+
 function separateIniOpen(){
   return !!(IW.win && !IW.win.closed);
 }
@@ -4673,6 +4696,7 @@ function openSeparateIni(){
   const campaign = campActiva();
   w.document.getElementById('campaignName').textContent =
     campaign ? campaign.name : 'VeilCast';
+  drawSeparateIni();
 }
 
   

@@ -3107,14 +3107,23 @@ function drawInitiative(c,W,H,dpr,isPlayer=false,isSeparate=false){
   const I=S.ini;
   if(!I.show || !I.list.length) return;
   c.setTransform(dpr,0,0,dpr,0,0);
-  const scale = isPlayer ? (I.playerScale ?? 1) : I.scale;
-  let u = Math.max(15, Math.min(34, H/26)) * scale;
+  const scale = isSeparate ? 1 : (isPlayer ? (I.playerScale ?? 1) : I.scale);
+  let u = isSeparate
+  ? Math.max(15, (W - 32) / 16.5)
+  : Math.max(15, Math.min(34, H/26)) * scale;
   const rows=I.list.length;
+  
   /* Con muchos combatientes la tarjeta se salía por abajo de la pantalla de la mesa y el
      final del orden simplemente no se veía. Se encoge lo justo para caber. */
   const alto = un => un*0.5*2 + un*1.5 + rows*un*1.25;
+  
   const tope = H - 24;
-  if(alto(u) > tope) u = Math.max(9, u * tope/alto(u));
+  if(alto(u) > tope){
+    u = isSeparate
+      ? u * tope / alto(u)
+      : Math.max(9, u * tope / alto(u));
+  }
+  
   const pad = u*0.5;
   const w = isSeparate ? Math.min(W - pad*2, u*16) : u*10.5;
   const h = alto(u);
@@ -6407,7 +6416,7 @@ document.querySelectorAll('#campMenuPanel button').forEach(b=>{
     const op=b.dataset.op;
     if(op==='renombrar'){
       const n=await pedirTexto('Rename campaign','Campaign name', c.name);
-      if(n){ c.name=n; tocarCampana(); renderCampSelector(); toast('Campaign renamed.'); }
+      if(n){ c.name=n; tocarCampana(); renderCampSelector(); drawSeparateIni(); toast('Campaign renamed.'); }
     } else if(op==='exportar'){ $('btnSave').click(); }
     else if(op==='importar'){ $('fileSes').click(); }
     else if(op==='borrar'){ borrarCampana(); }

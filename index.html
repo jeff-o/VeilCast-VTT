@@ -641,6 +641,7 @@
     <section>
       <p class="eyebrow fold">Table display</p>
       <label class="field"><span>Show Initiative</span><input id="iniShow" type="checkbox" checked></label>
+      <button id="btnSeparateIni" class="wide" style="margin-top:6px">Open Separate Initiative Window</button>
       <label class="field" style="display:block"><span>Corner</span>
         <select id="iniCorner" class="wide">
           <option value="tr" selected>Top right</option>
@@ -4592,6 +4593,68 @@ function translateShape(s,dx,dy){
   if(s.pts) s.pts=s.pts.map(p=>({x:p.x+dx,y:p.y+dy}));
 }
 
+
+/* ============ Separate initiative window ============ */
+const IW = { win:null };
+
+function separateIniOpen(){
+  return !!(IW.win && !IW.win.closed);
+}
+
+function openSeparateIni(){
+  if(separateIniOpen()){
+    IW.win.focus();
+    return;
+  }
+
+  const w = window.open('', 'veilcastInitiative', 'width=800,height=600');
+
+  if(!w){
+    toast('Please allow pop-ups for VeilCast.');
+    return;
+  }
+
+  w.document.open();
+  w.document.write(`<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <title>VeilCast Initiative</title>
+      <style>
+        html, body {
+          margin: 0;
+          width: 100%;
+          height: 100%;
+          background: #0B0B0C;
+          color: #EDE7DC;
+          font-family: system-ui, sans-serif;
+        }
+
+        #campaignName {
+          padding: 20px;
+          text-align: center;
+          font-size: clamp(20px, 5vw, 40px);
+          font-weight: 700;
+          color: #E0A33C;
+          overflow-wrap: anywhere;
+        }
+      </style>
+    </head>
+    <body>
+      <div id="campaignName"></div>
+    </body>
+    </html>`);
+
+  w.document.close();
+
+  IW.win = w;
+
+  const campaign = campActiva();
+  w.document.getElementById('campaignName').textContent =
+    campaign ? campaign.name : 'VeilCast';
+}
+
+  
 /* ============ vista de mesa ============ */
 function tableOpen(){ return !!(T.win && !T.win.closed); }
 function tableScale(){ return cal().gridPx ? T.dpi/cal().gridPx : 0; }
@@ -6297,6 +6360,7 @@ $('iniPlayerSize').oninput=e=>{
 };
 $('iniHp').onchange=e=>{ S.ini.hpMode=e.target.value; draw(); };
 $('btnTable').onclick=()=>{ tableOpen()?closeTable():openTable(); };
+$('btnSeparateIni').onclick = openSeparateIni;
 
 /* short function to update the table height and width */
 function tableSizeChanged(){

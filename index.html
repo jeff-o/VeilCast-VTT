@@ -3101,11 +3101,33 @@ function drawTableFrame(c,view,dpr){
   c.font='600 11px ui-monospace, Menlo, monospace'; c.fillStyle=PAL.frame; c.fillText('TABLE',x+8,y+18);
   c.restore();
 }
-  
+
+/* Greates a nice health bar gradient, interpolating the colours between green and yellow, and between yellow and red */
 function hpColor(f){
   f = Math.max(0, Math.min(1, f));
-  const hue = f * 120;
-  return `hsl(${hue}, 85%, 45%)`;
+
+  const low = PAL.danger;
+  const mid = PAL.point;
+  const high = PAL.frame;
+
+  const a = f < 0.5 ? low : mid;
+  const b = f < 0.5 ? mid : high;
+  const t = f < 0.5 ? f * 2 : (f - 0.5) * 2;
+
+  const rgb = hex => [
+    parseInt(hex.slice(1,3),16),
+    parseInt(hex.slice(3,5),16),
+    parseInt(hex.slice(5,7),16)
+  ];
+
+  const c1 = rgb(a);
+  const c2 = rgb(b);
+
+  const result = c1.map((v,i) =>
+    Math.round(v + (c2[i] - v) * t)
+  );
+
+  return `rgb(${result.join(',')})`;
 }
 
 function drawInitiative(c,W,H,dpr,isPlayer=false,isSeparate=false){
@@ -4347,7 +4369,7 @@ function renderIniList(){
       const f=Math.max(0,m.hp)/total, tf=(m.temp||0)/total;
       const frac=Math.max(0,Math.min(1,m.hp/m.hpMax));
       const hpi=document.createElement('i'); hpi.style.width=(f*100)+'%';
-      hpi.style.background = frac>0.5?PAL.frame:frac>0.25?PAL.fog:PAL.danger;
+      hpi.style.background = hpColor(frac);
       bar.appendChild(hpi);
       if(tf>0){ const tpi=document.createElement('i'); tpi.className='tp';
         tpi.style.left=(f*100)+'%'; tpi.style.width=(tf*100)+'%'; bar.appendChild(tpi); }

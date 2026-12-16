@@ -4602,6 +4602,17 @@ function drawSeparateIni(){
   if(!separateIniOpen()) return;
 
   const w = IW.win;
+
+  const campaign = campActiva();
+  const heading = w.document.getElementById('campaignName');
+
+  if(heading){
+    const name = campaign?.name || 'VeilCast';
+    if(heading.textContent !== name){
+      heading.textContent = name;
+    }
+  }
+
   const canvas = w.document.getElementById('initiativeCanvas');
   if(!canvas) return;
 

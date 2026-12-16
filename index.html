@@ -3101,7 +3101,12 @@ function drawTableFrame(c,view,dpr){
   c.font='600 11px ui-monospace, Menlo, monospace'; c.fillStyle=PAL.frame; c.fillText('TABLE',x+8,y+18);
   c.restore();
 }
-function hpColor(f){ return f>0.5 ? PAL.frame : f>0.25 ? PAL.fog : PAL.danger; }
+  
+function hpColor(f){
+  f = Math.max(0, Math.min(1, f));
+  const hue = f * 120;
+  return `hsl(${hue}, 85%, 45%)`;
+}
 
 function drawInitiative(c,W,H,dpr,isPlayer=false,isSeparate=false){
   const I=S.ini;

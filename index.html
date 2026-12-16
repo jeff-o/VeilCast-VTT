@@ -3248,6 +3248,7 @@ function draw(){
     vision:true, luces:true
   });
   drawTable();
+  drawSeparateIni();
 }
 
 /* ============ vista y encuadre ============ */
@@ -4624,6 +4625,27 @@ function separateIniOpen(){
   return !!(IW.win && !IW.win.closed);
 }
 
+function updateSeparateIniButton(){
+  const btn = $('btnSeparateIni');
+  if(!btn) return;
+
+  const open = separateIniOpen();
+
+  btn.textContent = open
+    ? 'Close Separate Initiative Window'
+    : 'Open Separate Initiative Window';
+
+  btn.classList.toggle('primary', open);
+}
+
+function closeSeparateIni(){
+  if(separateIniOpen()){
+    IW.win.close();
+  }
+  IW.win = null;
+  updateSeparateIniButton();
+}
+
 function openSeparateIni(){
   if(separateIniOpen()){
     IW.win.focus();
@@ -4698,6 +4720,13 @@ function openSeparateIni(){
   w.document.close();
 
   IW.win = w;
+
+  w.addEventListener('pagehide', () => {
+    if (IW.win === w) {
+      IW.win = null;
+      updateSeparateIniButton();
+    }
+  });
 
   const campaign = campActiva();
   w.document.getElementById('campaignName').textContent =
@@ -6412,7 +6441,11 @@ $('iniPlayerSize').oninput=e=>{
 };
 $('iniHp').onchange=e=>{ S.ini.hpMode=e.target.value; draw(); };
 $('btnTable').onclick=()=>{ tableOpen()?closeTable():openTable(); };
-$('btnSeparateIni').onclick = openSeparateIni;
+  
+$('btnSeparateIni').onclick = ()=>{
+  separateIniOpen() ? closeSeparateIni() : openSeparateIni();
+  updateSeparateIniButton();
+};
 
 /* short function to update the table height and width */
 function tableSizeChanged(){

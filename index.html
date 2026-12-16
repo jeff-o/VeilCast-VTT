@@ -4642,6 +4642,20 @@ function openSeparateIni(){
     </head>
     <body>
       <div id="campaignName"></div>
+      
+        <script>
+          document.addEventListener('dblclick', async () => {
+            try {
+              if (!document.fullscreenElement) {
+                await document.documentElement.requestFullscreen();
+              } else {
+                await document.exitFullscreen();
+              }
+            } catch (err) {
+              console.warn('Fullscreen unavailable:', err);
+            }
+          });
+        <\/script>
     </body>
     </html>`);
 

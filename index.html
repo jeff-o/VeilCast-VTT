@@ -3683,6 +3683,9 @@ async function mostrarImagen(s){
   if(T.overlay===s.id){ ocultarImagen(); return; }
   await cargarEscena(s);
   T.overlay = s.id;
+  if(tableOpen()){
+    T.win.focus();
+  }
   T.fadeT = performance.now();
   renderBandeja(); actualizarAvisoOverlay(); draw();
 }
@@ -4683,6 +4686,8 @@ function updateSeparateIniButton(){
     : 'Open Separate Initiative Window';
 
   btn.classList.toggle('on', open);
+
+  drawTable();
 }
 
 function closeSeparateIni(){
@@ -4916,13 +4921,14 @@ function drawTable(){
     const w=ov.w*k, h=ov.h*k;
     c.imageSmoothingQuality='high';
     c.drawImage(ov.img, (T.W-w)/2, (T.H-h)/2, w, h);
-    if(S.ini.show) drawInitiative(c,T.W,T.H,dpr,true);
+    if(S.ini.show && !separateIniOpen())
+      drawInitiative(c,T.W,T.H,dpr,true);
   } else {
     try{
       renderScene(c, tableView(), T.W, T.H, dpr, {
         grid:false, fogOpacity:1, labels:true, handles:false, anchor:false,
         brushCursor:false, hideHelpers:true, tableFrame:false,
-        pointer:S.tool==='pointer', testGrid:T.test, initiative:true,
+        pointer:S.tool==='pointer', testGrid:T.test, initiative:!separateIniOpen(),
         walls:false, tokens:S.tokensMesa, draftLabels:true
       });
     }catch(err){

@@ -4704,7 +4704,13 @@ function openSeparateIni(){
     return;
   }
 
-  const w = window.open('', 'veilcastInitiative', 'width=800,height=600');
+  const w = window.open(
+    '',
+    'veilcastInitiative',
+    'left=' + (window.screenX + 80) +
+    ',top=' + (window.screenY + 80) +
+    ',width=800,height=600'
+  );
 
   if(!w){
     toast('Please allow pop-ups for VeilCast.');
@@ -4802,30 +4808,13 @@ async function openTable(){
 
   /* Con la app servida desde un origen seguro se puede consultar la disposición
      de monitores y abrir la ventana directamente en el de la mesa. */
-  let rasgos='width=1280,height=720', pantalla=null;
-
-  try{
-    if(window.getScreenDetails){
-      const det=await window.getScreenDetails();
-
-      // Find all monitors except the one containing the GM window.
-      const externos=det.screens.filter(p=>!p.isCurrent);
-
-      // Choose the external monitor with the largest pixel area.
-      if(externos.length){
-        pantalla=externos.reduce((a,b)=>
-          (b.width*b.height > a.width*a.height) ? b : a
-        );
-
-        rasgos='left='+pantalla.availLeft+
-               ',top='+pantalla.availTop+
-               ',width='+pantalla.availWidth+
-               ',height='+pantalla.availHeight;
-      }
-    }
-}catch(err){
-  console.warn('Monitor selection unavailable:',err);
-}
+  
+  // Open on the same monitor as the DM window.
+  const rasgos =
+    'left=' + (window.screenX + 60) +
+    ',top=' + (window.screenY + 60) +
+    ',width=1280,height=720';
+  const pantalla = null;
 
   const w=window.open('','mesaDeBatalla',rasgos);
   if(!w){ toast('The browser blocked the window. Please allow pop-ups for this site.'); return; }
@@ -4847,17 +4836,8 @@ async function openTable(){
   T.mesaAbierta=true; tocarEstado(); renderPasos();
   autoDpi(); sizeTable(); applyFilter(); syncTableUI();
 
-  if(pantalla){
-    try{
-      await w.document.documentElement.requestFullscreen({screen:pantalla});
-      const t=w.document.getElementById('tip'); if(t) t.style.opacity='0';
-      toast('Table view opened on '+(pantalla.label||'the second monitor')+'.');
-    }catch(err){
-      toast('Table view opened on the second monitor. Click it for full screen.');
-    }
-  } else {
-    toast('Table view opened. Move it to your table monitor and click for full screen.');
-  }
+  toast('Table view opened. Move it to your table monitor and click for full screen.');
+
 }
 function closeTable(){ if(tableOpen()) T.win.close(); T.win=null; syncTableUI(); draw(); }
 function sizeTable(){

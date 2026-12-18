@@ -4803,14 +4803,29 @@ async function openTable(){
   /* Con la app servida desde un origen seguro se puede consultar la disposición
      de monitores y abrir la ventana directamente en el de la mesa. */
   let rasgos='width=1280,height=720', pantalla=null;
+
   try{
     if(window.getScreenDetails){
       const det=await window.getScreenDetails();
-      pantalla = det.screens.find(p=>!p.isCurrent) || null;
-      if(pantalla) rasgos='left='+pantalla.availLeft+',top='+pantalla.availTop+
-                          ',width='+pantalla.availWidth+',height='+pantalla.availHeight;
+
+      // Find all monitors except the one containing the GM window.
+      const externos=det.screens.filter(p=>!p.isCurrent);
+
+      // Choose the external monitor with the largest pixel area.
+      if(externos.length){
+        pantalla=externos.reduce((a,b)=>
+          (b.width*b.height > a.width*a.height) ? b : a
+        );
+
+        rasgos='left='+pantalla.availLeft+
+               ',top='+pantalla.availTop+
+               ',width='+pantalla.availWidth+
+               ',height='+pantalla.availHeight;
+      }
     }
-  }catch(err){ /* permiso denegado o un solo monitor: se abre como siempre */ }
+}catch(err){
+  console.warn('Monitor selection unavailable:',err);
+}
 
   const w=window.open('','mesaDeBatalla',rasgos);
   if(!w){ toast('The browser blocked the window. Please allow pop-ups for this site.'); return; }
